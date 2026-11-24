@@ -23,7 +23,8 @@ public:
 	void NextWeapon();
 	void ReloadWeapon();
 
-	bool GetWeaponUIData(FWeaponUIData& UIData) const;
+	bool GetCurrentWeaponUIData(FWeaponUIData& UIData) const;
+	bool GetCurrentWeaponAmmoData(FAmmoData& AmmoData) const;
 
 protected:
 	// Called when the game starts
