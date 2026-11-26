@@ -4,10 +4,11 @@
 #include "UI/STUPlayerHUDWidget.h"
 #include "Components/STUHealthComponent.h"
 #include "Components/STUWeaponComponent.h"
+#include "STUUtils.h"
 
 float USTUPlayerHUDWidget::GetHealthPecent() const
 {
-	const auto HealthComponent = GetHealthComponent();
+	const auto HealthComponent = STUUtils::GetSTUPlayerComponent<USTUHealthComponent>(GetOwningPlayerPawn());
 	if (!HealthComponent) return 0.0f;
 
 	return HealthComponent->GetHealthPercent();
