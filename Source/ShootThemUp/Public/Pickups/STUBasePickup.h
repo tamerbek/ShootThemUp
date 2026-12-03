@@ -24,9 +24,16 @@ protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 
+	UPROPERTY(VisibleAnywhere, Category = "Pickup")
+	float RespawnTime = 5.0f;
+
 public:	
 	// Called every frame
 	virtual void Tick(float DeltaTime) override;
 	virtual void NotifyActorBeginOverlap(AActor* OtherActor) override;
 
+private:
+	virtual bool GivePickupTo(APawn* PlayerPawn);
+	void PickupWasTaken();
+	void Respawn();
 };
